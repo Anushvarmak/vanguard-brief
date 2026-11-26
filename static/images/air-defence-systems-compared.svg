@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e0b"/>
+      <stop offset="50%" stop-color="#121813"/>
+      <stop offset="100%" stop-color="#080b09"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182218"/>
+      <stop offset="100%" stop-color="#101610"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Subtle Grid Lines -->
+  <g stroke="#1d271c" stroke-width="1" opacity="0.4">
+    <line x1="60" y1="0" x2="60" y2="680"/>
+    <line x1="420" y1="0" x2="420" y2="680"/>
+    <line x1="780" y1="0" x2="780" y2="680"/>
+    <line x1="1140" y1="0" x2="1140" y2="680"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="620" x2="1200" y2="620"/>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(60, 48)">
+    <rect x="0" y="0" width="145" height="24" rx="4" fill="#2a2310" stroke="#b9a44c" stroke-width="1"/>
+    <text x="72" y="16" fill="#f0c642" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">AIR DEFENCE INTEL</text>
+    
+    <text x="0" y="52" fill="#ecf0e7" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.5">Air Defence Systems Compared: S-400 vs Patriot vs Iron Dome</text>
+    <text x="0" y="74" fill="#97a390" font-family="system-ui, -apple-system, sans-serif" font-size="13">Comparing engagement roles, radar architecture, interceptor tiers, and operational range.</text>
+  </g>
+
+  <!-- CARD 1: S-400 Triumf -->
+  <g transform="translate(60, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#273625" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#ef4444"/>
+    
+    <text x="24" y="34" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">RUSSIA / INDIA (SUDARSHAN CHAKRA)</text>
+    <text x="24" y="60" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">S-400 Triumf</text>
+    <text x="24" y="78" fill="#97a390" font-family="system-ui, sans-serif" font-size="12">Almaz-Antey</text>
+    
+    <rect x="24" y="94" width="148" height="22" rx="4" fill="#331515" stroke="#ef4444" stroke-width="1"/>
+    <text x="98" y="109" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">LONG-RANGE AREA DENIAL</text>
+    
+    <g transform="translate(24, 136)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">PRIMARY ROLE</text>
+      <text x="0" y="16" fill="#ecf0e7" font-size="12" font-weight="600">Anti-aircraft, AWACS &amp; ballistic defence</text>
+      
+      <text x="0" y="44" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">MAX ENGAGEMENT RANGE</text>
+      <text x="0" y="60" fill="#fca5a5" font-size="12" font-weight="700">Up to 400 km (40N6E missile)</text>
+      
+      <text x="0" y="88" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">INTERCEPTOR TIERS</text>
+      <text x="0" y="104" fill="#ecf0e7" font-size="12" font-weight="600">4 missile types (40 km to 400 km)</text>
+      
+      <text x="0" y="132" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">RADAR &amp; TRACKING</text>
+      <text x="0" y="150" fill="#c9a84c" font-size="11.5" font-weight="600">91N6E Big Bird + 92N6E Grave Stone</text>
+      <text x="0" y="168" fill="#97a390" font-size="11">Tracks up to 300 targets simultaneously</text>
+      
+      <text x="0" y="196" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">KEY OPERATORS</text>
+      <text x="0" y="214" fill="#ecf0e7" font-size="12" font-weight="600">Russia, India (5 squadrons), China, Turkey</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: MIM-104 Patriot -->
+  <g transform="translate(430, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#3b82f6"/>
+    
+    <text x="24" y="34" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">UNITED STATES &amp; ALLIES</text>
+    <text x="24" y="60" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">MIM-104 Patriot</text>
+    <text x="24" y="78" fill="#97a390" font-family="system-ui, sans-serif" font-size="12">Raytheon / Lockheed Martin</text>
+    
+    <rect x="24" y="94" width="152" height="22" rx="4" fill="#13253f" stroke="#3b82f6" stroke-width="1"/>
+    <text x="100" y="109" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">BALLISTIC &amp; CRUISE SHIELD</text>
+    
+    <g transform="translate(24, 136)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">PRIMARY ROLE</text>
+      <text x="0" y="16" fill="#ecf0e7" font-size="12" font-weight="600">Tactical ballistic &amp; cruise missile defence</text>
+      
+      <text x="0" y="44" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">MAX ENGAGEMENT RANGE</text>
+      <text x="0" y="60" fill="#93c5fd" font-size="12" font-weight="700">~160 km (PAC-2) / ~60 km (PAC-3 MSE)</text>
+      
+      <text x="0" y="88" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">KILL MECHANISM</text>
+      <text x="0" y="104" fill="#ecf0e7" font-size="12" font-weight="600">Hit-to-kill kinetic impact (PAC-3 MSE)</text>
+      
+      <text x="0" y="132" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">RADAR &amp; TRACKING</text>
+      <text x="0" y="150" fill="#c9a84c" font-size="11.5" font-weight="600">AN/MPQ-65 / LTAMDS (360° AESA)</text>
+      <text x="0" y="168" fill="#97a390" font-size="11">Combat-proven vs ballistic &amp; hypersonic</text>
+      
+      <text x="0" y="196" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">KEY OPERATORS</text>
+      <text x="0" y="214" fill="#ecf0e7" font-size="12" font-weight="600">US, NATO allies, Japan, Ukraine, Gulf states</text>
+    </g>
+  </g>
+
+  <!-- CARD 3: Iron Dome -->
+  <g transform="translate(800, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#10b981"/>
+    
+    <text x="24" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ISRAEL</text>
+    <text x="24" y="60" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">Iron Dome</text>
+    <text x="24" y="78" fill="#97a390" font-family="system-ui, sans-serif" font-size="12">Rafael / Israel Aerospace Industries</text>
+    
+    <rect x="24" y="94" width="152" height="22" rx="4" fill="#0d2e1f" stroke="#10b981" stroke-width="1"/>
+    <text x="100" y="109" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">SHORT-RANGE C-RAM SHIELD</text>
+    
+    <g transform="translate(24, 136)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">PRIMARY ROLE</text>
+      <text x="0" y="16" fill="#ecf0e7" font-size="12" font-weight="600">Rockets, artillery, mortars &amp; drones</text>
+      
+      <text x="0" y="44" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">MAX ENGAGEMENT RANGE</text>
+      <text x="0" y="60" fill="#34d399" font-size="12" font-weight="700">4 km to 70 km (Tamir interceptor)</text>
+      
+      <text x="0" y="88" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">SMART FILTERING</text>
+      <text x="0" y="104" fill="#ecf0e7" font-size="12" font-weight="600">Ignores rockets heading to empty fields</text>
+      
+      <text x="0" y="132" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">RADAR &amp; TRACKING</text>
+      <text x="0" y="150" fill="#c9a84c" font-size="11.5" font-weight="600">EL/M-2084 Multi-Mission AESA</text>
+      <text x="0" y="168" fill="#97a390" font-size="11">High-volume saturation defence</text>
+      
+      <text x="0" y="196" fill="#718072" font-size="10" font-weight="700" letter-spacing="0.5">KEY OPERATORS</text>
+      <text x="0" y="214" fill="#ecf0e7" font-size="12" font-weight="600">Israel (10+ batteries), US Army (limited)</text>
+    </g>
+  </g>
+
+  <!-- Footer Watermark -->
+  <text x="600" y="650" fill="#4d5c4b" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">VANGUARD BRIEF OSINT · OPEN SOURCE ANALYSIS · VANGUARD-BRIEF.GITHUB.IO</text>
+</svg>
