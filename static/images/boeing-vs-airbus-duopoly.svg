@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="50%" stop-color="#101824"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15202e"/>
+      <stop offset="100%" stop-color="#0e151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Subtle Grid Lines -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <line x1="60" y1="0" x2="60" y2="680"/>
+    <line x1="600" y1="0" x2="600" y2="680"/>
+    <line x1="1140" y1="0" x2="1140" y2="680"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="620" x2="1200" y2="620"/>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(60, 48)">
+    <rect x="0" y="0" width="175" height="24" rx="4" fill="#0f293d" stroke="#38bdf8" stroke-width="1"/>
+    <text x="87" y="16" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">COMMERCIAL AVIATION</text>
+    
+    <text x="0" y="52" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.5">Boeing vs Airbus: How the Commercial Jet Duopoly Works</text>
+    <text x="0" y="74" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Comparing cockpit philosophy, narrowbody &amp; widebody lineups, and global supply chains.</text>
+  </g>
+
+  <!-- CARD 1: BOEING -->
+  <g transform="translate(60, 140)" filter="url(#shadow)">
+    <rect width="520" height="460" rx="10" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="0" y="0" width="520" height="6" rx="3" fill="#3b82f6"/>
+    
+    <text x="28" y="36" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">UNITED STATES · SEATTLE / CHARLESTON</text>
+    <text x="28" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Boeing Commercial Airplanes</text>
+    <text x="28" y="84" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Founded 1916 · "Pilot-in-Command" Philosophy</text>
+    
+    <g transform="translate(28, 120)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">COCKPIT &amp; FLY-BY-WIRE PHILOSOPHY</text>
+      <text x="0" y="18" fill="#e2e8f0" font-size="12.5" font-weight="600">Traditional control yokes; pilot retains ultimate override authority</text>
+      
+      <text x="0" y="52" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">CORE NARROWBODY (SINGLE-AISLE)</text>
+      <text x="0" y="70" fill="#38bdf8" font-size="13" font-weight="700">Boeing 737 MAX (MAX 7, 8, 9, 10)</text>
+      <text x="0" y="88" fill="#94a3b8" font-size="11.5">138–230 passengers · Short-to-medium haul backbone</text>
+      
+      <text x="0" y="122" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">CORE WIDEBODY (TWIN-AISLE)</text>
+      <text x="0" y="140" fill="#38bdf8" font-size="13" font-weight="700">787 Dreamliner &amp; 777 / 777X</text>
+      <text x="0" y="158" fill="#94a3b8" font-size="11.5">Carbon-composite fuselage (787) &amp; ultra-long-haul twinjet (777X)</text>
+      
+      <text x="0" y="192" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">STRATEGIC STRENGTH</text>
+      <text x="0" y="210" fill="#e2e8f0" font-size="12" font-weight="600">Dominant freighter fleet (767F, 777F) &amp; strong 787 long-haul adoption</text>
+      
+      <text x="0" y="244" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">KEY CHALLENGE</text>
+      <text x="0" y="262" fill="#f87171" font-size="12" font-weight="600">737 MAX &amp; 777X certification delays and quality-control scrutiny</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: AIRBUS -->
+  <g transform="translate(620, 140)" filter="url(#shadow)">
+    <rect width="520" height="460" rx="10" fill="url(#cardGrad)" stroke="#0ea5e9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="520" height="6" rx="3" fill="#38bdf8"/>
+    
+    <text x="28" y="36" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">EUROPE · TOULOUSE / HAMBURG / MOBILE / TIANJIN</text>
+    <text x="28" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Airbus Commercial Aircraft</text>
+    <text x="28" y="84" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Founded 1970 · "Flight Envelope Protection" Philosophy</text>
+    
+    <g transform="translate(28, 120)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">COCKPIT &amp; FLY-BY-WIRE PHILOSOPHY</text>
+      <text x="0" y="18" fill="#e2e8f0" font-size="12.5" font-weight="600">Sidestick controls; flight computers prevent stalls &amp; over-banking</text>
+      
+      <text x="0" y="52" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">CORE NARROWBODY (SINGLE-AISLE)</text>
+      <text x="0" y="70" fill="#38bdf8" font-size="13" font-weight="700">A220 &amp; A320neo Family (A321neo / XLR)</text>
+      <text x="0" y="88" fill="#94a3b8" font-size="11.5">110–244 passengers · Market leader in single-aisle backlog</text>
+      
+      <text x="0" y="122" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">CORE WIDEBODY (TWIN-AISLE)</text>
+      <text x="0" y="140" fill="#38bdf8" font-size="13" font-weight="700">A330neo &amp; A350 (A350-900 / -1000)</text>
+      <text x="0" y="158" fill="#94a3b8" font-size="11.5">Composite long-range twinjet &amp; ultra-long-range capability</text>
+      
+      <text x="0" y="192" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">STRATEGIC STRENGTH</text>
+      <text x="0" y="210" fill="#e2e8f0" font-size="12" font-weight="600">Common cockpit type-rating across A320/A330/A350 &amp; A321XLR range</text>
+      
+      <text x="0" y="244" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.5">KEY CHALLENGE</text>
+      <text x="0" y="262" fill="#fbbf24" font-size="12" font-weight="600">Scaling global supply chain to hit 75 A320neo-family jets/month</text>
+    </g>
+  </g>
+
+  <!-- Footer Watermark -->
+  <text x="600" y="650" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">VANGUARD BRIEF OSINT · OPEN SOURCE ANALYSIS · VANGUARD-BRIEF.GITHUB.IO</text>
+</svg>

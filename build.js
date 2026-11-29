@@ -45,7 +45,7 @@ const allPosts=fs.readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
   const isScheduled=date>today;
   const isDraft=meta.draft==='true';
   return{file:f,slug:f.replace(/^\d{4}-\d{2}-\d{2}-/,'').replace(/\.md$/,''),title:meta.title||f,desc:meta.description||'',date,
-    own:!!meta.image,image:meta.image||cfg.defaultImage,draft:isDraft,scheduled:isScheduled,
+    own:!!meta.image,image:meta.image||cfg.defaultImage,draft:isDraft,scheduled:isScheduled,theme:meta.theme||'',
     tags:(meta.tags||'').split(',').map(s=>s.trim()).filter(Boolean),html:md(m[2]),mins:Math.max(1,Math.round(m[2].split(/\s+/).length/200))};
 }).sort((a,b)=>b.date.localeCompare(a.date));
 
@@ -53,7 +53,7 @@ const allPosts=fs.readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
 // In local DEV mode, show scheduled posts with badge so author can preview!
 const posts=allPosts.filter(p=>!p.draft&&(!p.scheduled||DEV));
 
-function page({title,desc,path:p,image,type='website',body,ld='',isAdmin=false}){
+function page({title,desc,path:p,image,type='website',body,ld='',isAdmin=false,theme=''}){
   const url=abs(p),img=image.startsWith('http')?image:abs(image);
   const full=p==='/'?cfg.name:`${title} | ${cfg.name}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,7 +64,7 @@ function page({title,desc,path:p,image,type='website',body,ld='',isAdmin=false})
 <link rel="preload" href="/style.css" as="style">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="shortcut icon" href="/favicon.svg">${ld}</head><body>
+<link rel="shortcut icon" href="/favicon.svg">${ld}</head><body${theme?` class="theme-${esc(theme)}"`:''}>
 <header class="site-header"><div class="header-inner">
   <div class="brand-area"><a class="logo" href="/" aria-label="Vanguard Brief Home">🛡️ ${esc(cfg.name)}</a><span class="brand-badge">CIVILIAN OSINT</span></div>
   <nav class="nav-bar" aria-label="Main Navigation">
@@ -139,7 +139,7 @@ for(const p of allPosts.filter(p=>!p.draft)){
   const g=cfg.giscus&&cfg.giscus.repoId?`<script src="https://giscus.app/client.js" data-repo="${cfg.giscus.repo}" data-repo-id="${cfg.giscus.repoId}" data-category="${cfg.giscus.category}" data-category-id="${cfg.giscus.categoryId}" data-mapping="pathname" data-theme="dark" crossorigin="anonymous" async></script>`:'';
   const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.desc,datePublished:p.date,author:{'@type':'Person',name:cfg.author},image:abs(p.image),mainEntityOfPage:u})}</script>`;
   const schedNotice=p.scheduled?`<div style="background:#2a2310;border:1px solid #b9a44c;color:#f0c642;padding:0.75rem 1rem;border-radius:6px;margin:1rem 0 1.5rem">📅 <strong>Author Preview:</strong> This post is scheduled to publish on <strong>${fmt(p.date)}</strong>. It is not indexed or listed on the public homepage yet.</div>`:'';
-  out(`posts/${p.slug}/index.html`,page({title:p.title,desc:p.desc,path:`/posts/${p.slug}/`,image:p.image,type:'article',ld,
+  out(`posts/${p.slug}/index.html`,page({title:p.title,desc:p.desc,path:`/posts/${p.slug}/`,image:p.image,type:'article',ld,theme:p.theme,
     body:`<article>${schedNotice}<h1>${esc(p.title)}</h1><small>${esc(cfg.author)} · ${fmt(p.date)} · ${p.mins} min read</small><div class="tags">${tagLinks(p)}</div>${p.own?`<p><img src="${p.image}" alt="${esc(p.title)}" width="800" height="450"></p>`:''}${p.html}
 <div class="share"><strong>Share:</strong> <a href="https://www.linkedin.com/sharing/share-offsite/?url=${q(u)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn">LinkedIn</a><a href="https://wa.me/?text=${q(p.title+' '+u)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${q(p.title)}&url=${q(u)}" target="_blank" rel="noopener" aria-label="Share on X (Twitter)">X (Twitter)</a></div>${g}</article>`}));
 }

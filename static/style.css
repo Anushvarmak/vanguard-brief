@@ -601,3 +601,22 @@ footer {
     margin-top: 2rem;
   }
 }
+
+/* ========================================================== */
+/* PER-ARTICLE THEMES                                         */
+/* ========================================================== */
+body.theme-aviation {
+  --bg: #0b1017;
+  --card: #121a24;
+  --card-hover: #172230;
+  --text: #e2e8f0;
+  --mute: #94a3b8;
+  --acc: #38bdf8;
+  --acc-glow: rgba(56, 189, 248, 0.16);
+  --line: #1e293b;
+  --line-light: #334155;
+}
+
+body.theme-aviation header.site-header {
+  background: rgba(11, 16, 23, 0.94);
+}
