@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="50%" stop-color="#101824"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15202e"/>
+      <stop offset="100%" stop-color="#0e151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 48)">
+    <rect x="0" y="0" width="165" height="24" rx="4" fill="#0f293d" stroke="#38bdf8" stroke-width="1"/>
+    <text x="82" y="16" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">STEALTH ENGINEERING</text>
+    
+    <text x="0" y="52" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.5">How Stealth Actually Works: Radar Cross Section (RCS)</text>
+    <text x="0" y="74" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Why 90% of radar stealth comes from airframe geometry, edge alignment, and internal bays—not just paint.</text>
+  </g>
+
+  <!-- 3 Pillars -->
+  <g transform="translate(60, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#38bdf8"/>
+    <text x="24" y="36" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">PILLAR 1 · 90% OF STEALTH</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">Shaping &amp; Edge Alignment</text>
+    <g transform="translate(24, 108)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#e2e8f0" font-size="12.5" font-weight="600">• Deflects radar waves away from receiver</text>
+      <text x="0" y="34" fill="#94a3b8" font-size="12">• Parallel leading &amp; trailing wing edges</text>
+      <text x="0" y="68" fill="#94a3b8" font-size="12">• Sawtooth panel seams &amp; canted tails</text>
+      <text x="0" y="102" fill="#94a3b8" font-size="12">• Eliminates 90° corner reflectors</text>
+      <text x="0" y="150" fill="#38bdf8" font-size="13" font-weight="700">Result: Radar sees a tiny spike, not a jet</text>
+    </g>
+  </g>
+
+  <g transform="translate(430, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#c9a84c" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#c9a84c"/>
+    <text x="24" y="36" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">PILLAR 2 · ENGINE &amp; WEAPONS</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">S-Ducts &amp; Internal Bays</text>
+    <g transform="translate(24, 108)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#e2e8f0" font-size="12.5" font-weight="600">• Hides spinning titanium turbine blades</text>
+      <text x="0" y="34" fill="#94a3b8" font-size="12">• Curved serpentine S-duct intakes</text>
+      <text x="0" y="68" fill="#94a3b8" font-size="12">• Diverterless Supersonic Inlets (DSI)</text>
+      <text x="0" y="102" fill="#94a3b8" font-size="12">• Internal belly bays for all missiles</text>
+      <text x="0" y="150" fill="#fcd34d" font-size="13" font-weight="700">Result: Smooth outer skin in combat</text>
+    </g>
+  </g>
+
+  <g transform="translate(800, 140)" filter="url(#shadow)">
+    <rect width="340" height="460" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#10b981"/>
+    <text x="24" y="36" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">PILLAR 3 · COATINGS &amp; HEAT</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">RAM &amp; Infrared Control</text>
+    <g transform="translate(24, 108)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#e2e8f0" font-size="12.5" font-weight="600">• Radar-Absorbent Material (RAM) skin</text>
+      <text x="0" y="34" fill="#94a3b8" font-size="12">• Converts radio waves into tiny heat</text>
+      <text x="0" y="68" fill="#94a3b8" font-size="12">• Gold/indium-tin-oxide canopy tint</text>
+      <text x="0" y="102" fill="#94a3b8" font-size="12">• Shielded/serrated exhaust nozzles</text>
+      <text x="0" y="150" fill="#34d399" font-size="13" font-weight="700">Result: Cuts detection range by 70–80%</text>
+    </g>
+  </g>
+
+  <text x="600" y="650" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">VANGUARD BRIEF OSINT · OPEN SOURCE ANALYSIS · VANGUARD-BRIEF.GITHUB.IO</text>
+</svg>
