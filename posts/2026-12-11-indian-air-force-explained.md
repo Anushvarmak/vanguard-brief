@@ -60,9 +60,13 @@ Inside each command, operations are broken down into smaller, tightly structured
 
 ### 1. Combat Fighters
 
-![Su-30MKI and Dassault Rafale flying in formation over the Himalayas](/images/iaf-su30mki-rafale.jpg)
+![Indian Air Force Sukhoi Su-30MKI fighter](/images/iaf-su30mki.jpg)
 
-*Heavy air-superiority and omnirole fighters form the sharp end of the IAF's combat fleet.*
+*Sukhoi Su-30MKI: the twin-engine heavy air-superiority backbone of the Indian Air Force.*
+
+![Indian Air Force Dassault Rafale omnirole fighter](/images/iaf-rafale.jpg)
+
+*Dassault Rafale: 4.5-generation omnirole fighter operating from Ambala and Hasimara.*
 
 With the **MiG-21 formally retired in September 2025** after more than six decades of service, the IAF's combat fleet centres on six main types:
 
@@ -79,9 +83,9 @@ With the **MiG-21 formally retired in September 2025** after more than six decad
 
 ### 2. Transport Aircraft & Aerial Refuelling
 
-![Heavy strategic airlifter and attack helicopter in high-altitude mountain operations](/images/iaf-c17-prachand.jpg)
+![Indian Air Force Boeing C-17 Globemaster III strategic airlifter](/images/iaf-c17.jpg)
 
-*Strategic airlift and high-altitude rotary-wing support keep forward mountain bases supplied year-round.*
+*Boeing C-17 Globemaster III: heavy strategic airlifter supporting forward bases and global humanitarian missions.*
 
 The IAF's airlift fleet moves troops, armoured vehicles, and relief supplies across high-altitude Himalayan airfields and international missions:
 
@@ -104,6 +108,10 @@ Modern air combat depends on seeing the battlefield first. The IAF operates two 
 
 ### 4. Helicopters: Attack, Heavy-Lift & Utility
 
+![HAL LCH Prachand Light Combat Helicopter](/images/iaf-prachand.jpg)
+
+*HAL LCH Prachand: indigenous twin-engine attack helicopter built for high-altitude Himalayan operations.*
+
 From Siachen Glacier supply drops to anti-armour support, the IAF's rotary-wing fleet covers four main tiers:
 
 - **HAL LCH Prachand:** Indigenous twin-engine Light Combat Helicopter specifically engineered for high-altitude mountain warfare.
@@ -119,7 +127,7 @@ The IAF's biggest structural challenge today is **fighter squadron strength**. O
 
 To close that gap over the next decade, public MoD and IAF roadmaps focus on four pillars:
 
-![HAL Tejas Light Combat Aircraft climbing with afterburner](/images/iaf-tejas-fighter.jpg)
+![HAL Tejas Light Combat Aircraft](/images/iaf-tejas.jpg)
 
 *Indigenous Light Combat Aircraft like the HAL Tejas Mk1/Mk1A are central to rebuilding the IAF's fighter squadron numbers.*
 
