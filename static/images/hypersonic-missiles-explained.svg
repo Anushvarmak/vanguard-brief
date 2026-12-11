@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="50%" stop-color="#101824"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15202e"/>
+      <stop offset="100%" stop-color="#0e151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="175" height="24" rx="4" fill="#0f293d" stroke="#38bdf8" stroke-width="1"/>
+    <text x="87" y="16" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">GLOBAL DEFENCE</text>
+    <text x="0" y="54" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.4">Hypersonic Missiles: Glide Vehicles vs Cruise Missiles</text>
+    <text x="0" y="77" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Mach 5+ speed combined with mid-flight manoeuvrability—how HGVs and scramjet HCMs differ and why they challenge air defences.</text>
+  </g>
+
+  <!-- Card 1: HGV -->
+  <g transform="translate(60, 142)" filter="url(#shadow)">
+    <rect width="520" height="310" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="520" height="6" rx="3" fill="#38bdf8"/>
+    <text x="24" y="36" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">CLASS 1 · BOOST-GLIDE</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="21" font-weight="800">Hypersonic Glide Vehicle (HGV)</text>
+
+    <g transform="translate(24, 94)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#e2e8f0" font-size="13" font-weight="600">• Propulsion: Rocket booster launches glider; unpowered glide after separation</text>
+      <text x="0" y="30" fill="#94a3b8" font-size="12.5">• Altitude: 40–100 km (upper atmosphere skip-glide trajectory)</text>
+      <text x="0" y="60" fill="#94a3b8" font-size="12.5">• Speed: Typically Mach 10–20+ depending on booster class</text>
+      <text x="0" y="90" fill="#94a3b8" font-size="12.5">• Manoeuvring: Wide lateral &amp; vertical turns using aerodynamic lift</text>
+      <text x="0" y="120" fill="#38bdf8" font-size="12.5" font-weight="700">• Examples: DF-17 (China), Avangard (Russia), LRHW Dark Eagle (US)</text>
+    </g>
+
+    <!-- Trajectory mini-graphic -->
+    <g transform="translate(24, 240)">
+      <path d="M 0 42 Q 70 0 150 20 T 300 18 T 450 38" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="150" cy="20" r="4" fill="#f59e0b"/>
+      <text x="160" y="15" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Booster separation &amp; skip-glide</text>
+    </g>
+  </g>
+
+  <!-- Card 2: HCM -->
+  <g transform="translate(620, 142)" filter="url(#shadow)">
+    <rect width="520" height="310" rx="10" fill="url(#cardGrad)" stroke="#c9a84c" stroke-width="1.5"/>
+    <rect x="0" y="0" width="520" height="6" rx="3" fill="#c9a84c"/>
+    <text x="24" y="36" fill="#e6c86e" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">CLASS 2 · AIR-BREATHING</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="21" font-weight="800">Hypersonic Cruise Missile (HCM)</text>
+
+    <g transform="translate(24, 94)" font-family="system-ui, sans-serif">
+      <text x="0" y="0" fill="#e2e8f0" font-size="13" font-weight="600">• Propulsion: Booster accelerates to Mach 4–5, then Scramjet takes over</text>
+      <text x="0" y="30" fill="#94a3b8" font-size="12.5">• Altitude: 20–30 km (flat, powered atmospheric cruise)</text>
+      <text x="0" y="60" fill="#94a3b8" font-size="12.5">• Speed: Sustained Mach 5–9 under continuous engine thrust</text>
+      <text x="0" y="90" fill="#94a3b8" font-size="12.5">• Manoeuvring: Low-level radar masking behind Earth's horizon</text>
+      <text x="0" y="120" fill="#e6c86e" font-size="12.5" font-weight="700">• Examples: 3M22 Zircon (Russia), DRDO Scramjet / BrahMos-II (India)</text>
+    </g>
+
+    <!-- Trajectory mini-graphic -->
+    <g transform="translate(24, 240)">
+      <path d="M 0 42 Q 40 28 95 28 L 410 28 L 450 42" fill="none" stroke="#c9a84c" stroke-width="2.5"/>
+      <circle cx="95" cy="28" r="4" fill="#38bdf8"/>
+      <text x="108" y="20" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Scramjet ignition · flat powered cruise</text>
+    </g>
+  </g>
+
+  <!-- Bottom Strip: Why Defences Struggle -->
+  <g transform="translate(60, 476)" filter="url(#shadow)">
+    <rect width="1080" height="136" rx="10" fill="url(#cardGrad)" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1080" height="5" rx="2.5" fill="#34d399"/>
+    <text x="24" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">WHY HYPERSONIC WEAPONS CHALLENGE RADAR &amp; INTERCEPTORS</text>
+    <text x="24" y="64" fill="#e2e8f0" font-size="13.5" font-weight="600" font-family="system-ui, sans-serif">1. Speed (&gt;6,100 km/h): Compresses reaction windows from tens of minutes to just a few minutes.</text>
+    <text x="24" y="90" fill="#94a3b8" font-size="13" font-family="system-ui, sans-serif">2. Altitude Gap: Flies too low for space-facing ballistic interceptors and too high/fast for conventional SAMs.</text>
+    <text x="24" y="116" fill="#94a3b8" font-size="13" font-family="system-ui, sans-serif">3. Unpredictable Path: Unlike ballistic warheads on a fixed parabola, both HGVs and HCMs steer mid-flight.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="60" y="648" fill="#64748b" font-family="system-ui, sans-serif" font-size="11.5">Vanguard Brief · Open-Source Defence &amp; Aerospace Explainer</text>
+  <text x="1140" y="648" fill="#64748b" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="end">vanguard-brief</text>
+</svg>
