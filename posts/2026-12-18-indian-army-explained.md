@@ -78,6 +78,14 @@ Every division combines three functional groups so it can fight independently:
 - **Corps of Engineers:** Combat sappers building bridges, clearing mines, and constructing forward mountain tracks.
 - **Corps of Signals & Army Aviation Corps:** Tactical communications, electronic warfare, and **ALH Dhruv / LCH Prachand** helicopters.
 
+![K9 Vajra-T 155mm self-propelled howitzer at Raksha Expo 2026](/images/raksha-expo-k9-vajra.jpg)
+
+*K9 Vajra-T 155mm/52-calibre tracked self-propelled howitzer of the Regiment of Artillery (photographed by the author at Raksha Expo 2026).*
+
+![Bridge Layer Tank (BLT T-72) of the Corps of Engineers at Raksha Expo 2026](/images/raksha-expo-blt-bridge-tank.jpg)
+
+*Bridge Layer Tank (BLT T-72): armoured vehicle-launched bridge operated by the Corps of Engineers to carry tanks across gaps and canals under fire (photographed by the author at Raksha Expo 2026).*
+
 ![Indian Army troops in high-altitude mountain warfare](/images/army-mountain.jpg)
 
 *High-altitude warfare: specialised mountain divisions and support services sustain operations at 15,000 to 20,000+ feet.*
