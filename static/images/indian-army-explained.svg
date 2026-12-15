@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="50%" stop-color="#0e1824"/>
+      <stop offset="100%" stop-color="#060a0f"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0d151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="215" height="24" rx="4" fill="#172536" stroke="#10b981" stroke-width="1"/>
+    <text x="107" y="16" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">INDIAN ARMED FORCES</text>
+    <text x="0" y="52" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.5">Indian Army Explained: From Soldier to Command</text>
+    <text x="0" y="74" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">How the world's second-largest standing army is structured across 7 commands, corps, divisions, and battalions.</text>
+  </g>
+
+  <!-- Top Box: Army HQ -->
+  <g transform="translate(350, 138)" filter="url(#shadow)">
+    <rect width="500" height="64" rx="8" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="250" y="26" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">ARMY HEADQUARTERS (NEW DELHI)</text>
+    <text x="250" y="48" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Chief of the Army Staff (COAS) · 4-Star General</text>
+  </g>
+
+  <!-- Connector lines -->
+  <line x1="600" y1="202" x2="600" y2="230" stroke="#475569" stroke-width="2"/>
+  <line x1="200" y1="230" x2="1000" y2="230" stroke="#475569" stroke-width="2"/>
+  <line x1="200" y1="230" x2="200" y2="250" stroke="#475569" stroke-width="2"/>
+  <line x1="600" y1="230" x2="600" y2="250" stroke="#475569" stroke-width="2"/>
+  <line x1="1000" y1="230" x2="1000" y2="250" stroke="#475569" stroke-width="2"/>
+
+  <!-- Left Card: 7 Commands -->
+  <g transform="translate(60, 250)" filter="url(#shadow)">
+    <rect width="340" height="350" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#10b981"/>
+    <text x="20" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">REGIONAL &amp; TRAINING TIER</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">7 Army Commands</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="0" y="0" fill="#6ee7b7" font-weight="700">6 Operational Commands:</text>
+      <text x="0" y="24">• Northern (Udhampur) — J&amp;K, Ladakh</text>
+      <text x="0" y="46">• Western (Chandimandir) — Punjab, HP</text>
+      <text x="0" y="68">• South Western (Jaipur) — Rajasthan</text>
+      <text x="0" y="90">• Southern (Pune) — Desert &amp; Peninsular</text>
+      <text x="0" y="112">• Eastern (Kolkata) — NE &amp; Sikkim</text>
+      <text x="0" y="134">• Central (Lucknow) — Central Sector</text>
+      <text x="0" y="170" fill="#38bdf8" font-weight="700">1 Functional Command:</text>
+      <text x="0" y="194">• ARTRAC (Shimla) — Training &amp; Doctrine</text>
+      <text x="0" y="232" fill="#94a3b8" font-size="11.5">Led by Lt General (Army Commander)</text>
+    </g>
+  </g>
+
+  <!-- Middle Card: Field Formations -->
+  <g transform="translate(430, 250)" filter="url(#shadow)">
+    <rect width="340" height="350" rx="10" fill="url(#cardGrad)" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#3b82f6"/>
+    <text x="20" y="34" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">OPERATIONAL HIERARCHY</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Formations to Platoon</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="0" y="0"><tspan fill="#93c5fd" font-weight="700">Corps</tspan> (Lt Gen) · 3–4 Divisions</text>
+      <text x="0" y="28"><tspan fill="#93c5fd" font-weight="700">Division</tspan> (Maj Gen) · ~15,000+ troops</text>
+      <text x="0" y="56"><tspan fill="#93c5fd" font-weight="700">Brigade</tspan> (Brigadier) · ~3,000+ troops</text>
+      <text x="0" y="84"><tspan fill="#93c5fd" font-weight="700">Battalion</tspan> (Colonel) · ~800–900 troops</text>
+      <text x="0" y="112"><tspan fill="#93c5fd" font-weight="700">Company</tspan> (Major/Capt) · ~120 troops</text>
+      <text x="0" y="140"><tspan fill="#93c5fd" font-weight="700">Platoon</tspan> (Lt/JCO) · ~30–36 troops</text>
+      <text x="0" y="168"><tspan fill="#93c5fd" font-weight="700">Section</tspan> (Havildar) · ~10 soldiers</text>
+      <text x="0" y="232" fill="#94a3b8" font-size="11.5">Core combat unit: Infantry Battalion /</text>
+      <text x="0" y="248" fill="#94a3b8" font-size="11.5">Armoured &amp; Artillery Regiment</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Arms & Services -->
+  <g transform="translate(800, 250)" filter="url(#shadow)">
+    <rect width="340" height="350" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#f59e0b"/>
+    <text x="20" y="34" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">BRANCHES OF THE ARMY</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Combat, Support &amp; Services</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="0" y="0" fill="#fcd34d" font-weight="700">Combat Arms:</text>
+      <text x="0" y="22">• Infantry, Armoured Corps, Mechanised</text>
+      <text x="0" y="58" fill="#38bdf8" font-weight="700">Combat Support Arms:</text>
+      <text x="0" y="80">• Artillery, Army Air Defence, Engineers,</text>
+      <text x="0" y="100">  Signals, Army Aviation Corps</text>
+      <text x="0" y="136" fill="#a7f3d0" font-weight="700">Logistics &amp; Services:</text>
+      <text x="0" y="158">• ASC (Supplies), AOC (Ordnance), EME,</text>
+      <text x="0" y="178">  Medical (AMC), Military Police</text>
+      <text x="0" y="232" fill="#94a3b8" font-size="11.5">~1.2+ million active personnel</text>
+    </g>
+  </g>
+
+  <text x="60" y="644" fill="#64748b" font-family="system-ui, sans-serif" font-size="11.5">Vanguard Brief · Open-Source Defence Analysis · Structural overview based on publicly released Indian Army organisation data</text>
+</svg>
