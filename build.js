@@ -169,6 +169,16 @@ out('author/index.html', page({
 <p>By day, I work as an IT support engineer. <strong>I am a civilian writer and independent researcher</strong>, with no employment, affiliation, or official connection to the armed forces, Ministry of Defence, or any defence contractor. This blog is my personal space to study, digest, and explain defence, aerospace, and aviation topics in plain, accessible language using open sources only.</p>
 <p><img src="/images/author-full.jpg" alt="Anush Varma with the 155mm/52Cal Mounted Gun System" style="max-height:520px;object-fit:cover;width:auto;margin:1.5rem auto;border-radius:8px;border:1px solid var(--line)"></p>
 <small style="display:block;text-align:center;color:var(--mute);margin-top:-0.8rem;margin-bottom:1.5rem">At a defence exhibition with a 155mm/52 Calibre Mounted Gun System (MGS)</small>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0">
+  <figure style="margin:0">
+    <img src="/images/raksha-expo-k9-vajra.jpg" alt="K9 Vajra-T 155mm self-propelled howitzer at Raksha Expo" style="width:100%;height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+    <figcaption style="text-align:center;color:var(--mute);font-size:.85rem;margin-top:.4rem">K9 Vajra-T 155mm self-propelled howitzer at Raksha Expo</figcaption>
+  </figure>
+  <figure style="margin:0">
+    <img src="/images/raksha-expo-blt-bridge-tank.jpg" alt="Bridge Laying Tank (BLT) at Raksha Expo" style="width:100%;height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+    <figcaption style="text-align:center;color:var(--mute);font-size:.85rem;margin-top:.4rem">Bridge Laying Tank (BLT) at Raksha Expo</figcaption>
+  </figure>
+</div>
 <h2>Strict Editorial Standards</h2>
 <ul>
   <li><strong>100% Open-Source Intelligence (OSINT):</strong> Every post relies exclusively on publicly verifiable information — official government releases, PIB announcements, parliamentary committee reports, think-tank papers, and reputable journalism.</li>

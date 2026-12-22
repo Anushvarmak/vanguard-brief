@@ -2,4 +2,8 @@ dist/
 node_modules/
 content-plan*
 *.csv
+.env
+linkedin-studio/.env
+linkedin-studio/data/
+
 

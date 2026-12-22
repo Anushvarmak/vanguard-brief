@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisPost — IT &amp; Defence LinkedIn Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">AegisPost</span>
+          <span class="brand-sub">IT &amp; Defence LinkedIn Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary">
+        <button class="nav-tab active" data-tab="studio" role="tab" aria-selected="true">Studio</button>
+        <button class="nav-tab" data-tab="drafts" role="tab" aria-selected="false">Drafts &amp; History <span id="draft-count" class="tab-badge">0</span></button>
+        <button class="nav-tab" data-tab="templates" role="tab" aria-selected="false">Templates</button>
+        <button class="nav-tab" data-tab="linkedin" role="tab" aria-selected="false">LinkedIn Connect</button>
+      </nav>
+
+      <div class="topbar-status">
+        <span id="ai-mode-pill" class="pill pill-neutral">Built-in Engine</span>
+        <button id="header-connect-btn" class="pill pill-status" title="Manage LinkedIn connection">
+          <span class="dot"></span>
+          <span id="header-connect-label">Not connected</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- STUDIO VIEW -->
+      <section id="tab-studio" class="tab-panel active">
+        <div class="studio-grid">
+          <!-- Left Column: Editor & Controls -->
+          <div class="card editor-card">
+            <div class="card-header">
+              <div class="title-group">
+                <input id="post-title" class="title-input" type="text" placeholder="Post title (for your drafts library)..." />
+              </div>
+              <div class="header-actions">
+                <button id="new-draft-btn" class="btn btn-ghost btn-sm">New</button>
+                <button id="save-draft-btn" class="btn btn-secondary btn-sm">Save Draft</button>
+              </div>
+            </div>
+
+            <!-- Domain Focus Pills -->
+            <div class="control-block">
+              <label class="field-label">Domain Focus</label>
+              <div id="topic-pills" class="pill-group">
+                <button class="chip active" data-topic="Zero Trust">Zero Trust</button>
+                <button class="chip" data-topic="Cybersecurity">Cybersecurity</button>
+                <button class="chip" data-topic="Sovereign Cloud">Sovereign Cloud</button>
+                <button class="chip" data-topic="C4ISR">C4ISR</button>
+                <button class="chip" data-topic="Defence AI">Defence AI</button>
+                <button class="chip" data-topic="DevSecOps">DevSecOps</button>
+                <button class="chip" data-topic="Dual-Use Tech">Dual-Use Tech</button>
+                <button class="chip" data-topic="Procurement & Policy">Procurement &amp; Policy</button>
+              </div>
+            </div>
+
+            <!-- Tone & Options -->
+            <div class="control-row">
+              <div class="control-block grow">
+                <label class="field-label" for="tone-select">Voice &amp; Angle</label>
+                <select id="tone-select" class="select-input">
+                  <option value="Executive Brief">Executive Brief</option>
+                  <option value="Technical Deep-Dive">Technical Deep-Dive</option>
+                  <option value="Thought Leadership">Thought Leadership</option>
+                  <option value="Tactical Lesson">Tactical Lesson</option>
+                  <option value="Policy & Strategy">Policy &amp; Strategy</option>
+                  <option value="Career / Milestone">Career / Milestone</option>
+                </select>
+              </div>
+              <div class="control-block options-block">
+                <label class="field-label">Include</label>
+                <div class="toggle-row">
+                  <label class="check-label"><input type="checkbox" id="opt-bullets" checked /> Takeaways</label>
+                  <label class="check-label"><input type="checkbox" id="opt-cta" checked /> Question</label>
+                  <label class="check-label"><input type="checkbox" id="opt-hashtags" checked /> Hashtags</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-bar">
+              <button type="button" id="mode-draft-btn" class="mode-btn active" data-mode="draft">Quick Idea / Draft</button>
+              <button type="button" id="mode-blog-btn" class="mode-btn" data-mode="blog">Repurpose Blog Article</button>
+            </div>
+
+            <!-- Blog URL Controls (visible in Blog mode) -->
+            <div id="blog-options-row" class="control-row blog-options hidden">
+              <div class="control-block grow">
+                <label class="field-label" for="blog-url-input">Blog Post URL (Optional)</label>
+                <input id="blog-url-input" class="text-input" type="url" placeholder="https://yourblog.com/defence-zero-trust" />
+              </div>
+              <div class="control-block" style="min-width: 190px;">
+                <label class="field-label" for="link-placement-select">Link Placement</label>
+                <select id="link-placement-select" class="select-input">
+                  <option value="comment">First comment (best reach)</option>
+                  <option value="post">Bottom of post body</option>
+                  <option value="none">No link</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Raw Draft Input -->
+            <div class="control-block">
+              <div class="label-row">
+                <label class="field-label" id="raw-draft-label" for="raw-draft">Your Draft or Rough Idea</label>
+                <span class="hint" id="raw-draft-hint">Write freely—we’ll sharpen it and check OPSEC</span>
+              </div>
+              <textarea
+                id="raw-draft"
+                class="textarea"
+                rows="4"
+                placeholder="Example: Zero trust is very important for defence IT systems because perimeter firewalls are not enough anymore..."
+              ></textarea>
+            </div>
+
+            <div class="enhance-bar">
+              <button id="enhance-btn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
+                </svg>
+                Enhance Post
+              </button>
+              <span id="enhance-meta" class="meta-text"></span>
+            </div>
+
+            <!-- Enhanced Output -->
+            <div class="control-block output-block">
+              <div class="label-row">
+                <label class="field-label" for="final-post">Final Post (Editable)</label>
+                <div class="output-meta">
+                  <span id="char-count">0 / 3,000 chars</span>
+                  <span class="sep">·</span>
+                  <span id="read-time">0s read</span>
+                </div>
+              </div>
+              <textarea
+                id="final-post"
+                class="textarea textarea-final"
+                rows="10"
+                placeholder="Your enhanced post will appear here—or edit directly."
+              ></textarea>
+            </div>
+
+            <!-- Hook Variations -->
+            <div id="hooks-panel" class="hooks-panel hidden">
+              <div class="label-row">
+                <span class="field-label">Alternative Opening Hooks</span>
+                <span class="hint">Click to swap into the first paragraph</span>
+              </div>
+              <div id="hooks-list" class="hooks-list"></div>
+            </div>
+
+            <!-- First Comment Helper -->
+            <div id="first-comment-panel" class="changes-panel hidden">
+              <div class="label-row">
+                <span class="field-label">Suggested First Comment (Paste After Publishing)</span>
+                <button type="button" id="copy-comment-btn" class="btn btn-secondary btn-sm">Copy Comment</button>
+              </div>
+              <pre id="first-comment-text" class="first-comment-box"></pre>
+            </div>
+
+            <!-- Carousel Slide Outline -->
+            <div id="carousel-panel" class="changes-panel hidden">
+              <div class="label-row">
+                <span class="field-label">LinkedIn Carousel Slide Outline</span>
+                <button type="button" id="copy-carousel-btn" class="btn btn-secondary btn-sm">Copy Outline</button>
+              </div>
+              <div id="carousel-list" class="carousel-grid"></div>
+            </div>
+
+            <!-- Changes Summary -->
+            <div id="changes-panel" class="changes-panel hidden">
+              <span class="field-label">What Improved</span>
+              <ul id="changes-list" class="changes-list"></ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Live LinkedIn Preview, Score & OPSEC -->
+          <div class="side-column">
+            <!-- Score & OPSEC Card -->
+            <div class="card score-card">
+              <div class="score-header">
+                <div>
+                  <span class="field-label">Post Readiness</span>
+                  <div class="score-value-row">
+                    <span id="score-total" class="score-big">0</span>
+                    <span class="score-denom">/ 100</span>
+                  </div>
+                </div>
+                <div id="opsec-badge" class="opsec-badge clear">
+                  <span id="opsec-badge-text">OPSEC Clear</span>
+                </div>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric">
+                  <span>Hook</span>
+                  <div class="bar"><div id="bar-hook" class="bar-fill"></div></div>
+                  <strong id="val-hook">0</strong>
+                </div>
+                <div class="metric">
+                  <span>Clarity</span>
+                  <div class="bar"><div id="bar-readability" class="bar-fill"></div></div>
+                  <strong id="val-readability">0</strong>
+                </div>
+                <div class="metric">
+                  <span>Domain</span>
+                  <div class="bar"><div id="bar-domain" class="bar-fill"></div></div>
+                  <strong id="val-domain">0</strong>
+                </div>
+                <div class="metric">
+                  <span>CTA</span>
+                  <div class="bar"><div id="bar-cta" class="bar-fill"></div></div>
+                  <strong id="val-cta">0</strong>
+                </div>
+                <div class="metric">
+                  <span>OPSEC</span>
+                  <div class="bar"><div id="bar-opsec" class="bar-fill"></div></div>
+                  <strong id="val-opsec">100</strong>
+                </div>
+              </div>
+
+              <div id="opsec-findings" class="opsec-findings hidden"></div>
+              <ul id="score-tips" class="tips-list"></ul>
+            </div>
+
+            <!-- Live LinkedIn Preview Card -->
+            <div class="card preview-card">
+              <div class="card-header compact">
+                <span class="field-label">LinkedIn Feed Preview</span>
+                <div class="preview-toggle">
+                  <button id="preview-mobile-btn" class="mini-btn active">Mobile</button>
+                  <button id="preview-desktop-btn" class="mini-btn">Desktop</button>
+                </div>
+              </div>
+
+              <div id="li-preview-frame" class="li-preview mobile">
+                <div class="li-header">
+                  <div id="li-avatar" class="li-avatar">IT</div>
+                  <div class="li-author">
+                    <div id="li-author-name" class="li-name">Your Name</div>
+                    <div id="li-author-role" class="li-role">IT &amp; Defence Leader</div>
+                    <div class="li-time">Just now · 🌐</div>
+                  </div>
+                </div>
+                <div id="li-body" class="li-body"></div>
+                <button id="li-seemore-btn" class="li-seemore hidden">...see more</button>
+                <div class="li-actions-row">
+                  <span>👍 Like</span>
+                  <span>💬 Comment</span>
+                  <span>↻ Repost</span>
+                  <span>➤ Send</span>
+                </div>
+              </div>
+
+              <!-- Publish Controls -->
+              <div class="publish-box">
+                <div class="publish-row">
+                  <select id="visibility-select" class="select-input compact-select" aria-label="Post visibility">
+                    <option value="PUBLIC">Anyone (Public)</option>
+                    <option value="CONNECTIONS">Connections only</option>
+                  </select>
+                  <button id="copy-post-btn" class="btn btn-secondary btn-sm">Copy Text</button>
+                </div>
+                <div class="publish-row">
+                  <button id="dryrun-btn" class="btn btn-ghost btn-sm grow">Test Publish (Dry Run)</button>
+                  <button id="publish-btn" class="btn btn-linkedin btn-sm grow">Publish to LinkedIn</button>
+                </div>
+                <p id="publish-hint" class="micro-note">
+                  Connect your LinkedIn account in the <strong>LinkedIn Connect</strong> tab to publish directly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRAFTS & HISTORY VIEW -->
+      <section id="tab-drafts" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Drafts &amp; Published History</h2>
+            <p class="subtitle">Manage saved IT &amp; Defence posts, reload into the studio, or review past publishes.</p>
+          </div>
+          <div class="filter-group">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="draft">Drafts</button>
+            <button class="chip" data-filter="published">Published</button>
+          </div>
+        </div>
+        <div id="drafts-grid" class="drafts-grid"></div>
+        <div class="history-section">
+          <h3>Publish Log</h3>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- TEMPLATES VIEW -->
+      <section id="tab-templates" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>IT &amp; Defence Starter Templates</h2>
+            <p class="subtitle">Battle-tested post angles ready to customize in the Studio.</p>
+          </div>
+        </div>
+        <div id="templates-grid" class="templates-grid"></div>
+      </section>
+
+      <!-- LINKEDIN CONNECT VIEW -->
+      <section id="tab-linkedin" class="tab-panel">
+        <div class="connect-grid">
+          <div class="card connect-card">
+            <div class="card-header">
+              <h2>LinkedIn OAuth 2.0 Connection</h2>
+              <span id="conn-badge" class="pill pill-neutral">Not connected</span>
+            </div>
+
+            <div id="conn-profile-box" class="profile-box hidden">
+              <div id="conn-avatar" class="li-avatar lg">LI</div>
+              <div>
+                <div id="conn-name" class="li-name"></div>
+                <div id="conn-meta" class="meta-text"></div>
+              </div>
+              <button id="disconnect-btn" class="btn btn-secondary btn-sm push-right">Disconnect</button>
+            </div>
+
+            <div id="conn-action-box" class="conn-action-box">
+              <p class="body-copy">
+                Connect your own LinkedIn account securely using LinkedIn’s official OAuth 2.0 flow
+                (<code>openid</code>, <code>profile</code>, and <code>w_member_social</code> scopes).
+                Your access token stays locally in <code>data/store.json</code> on your computer.
+              </p>
+              <a id="oauth-connect-link" href="/api/linkedin/auth" class="btn btn-linkedin">
+                Connect with LinkedIn
+              </a>
+              <p id="oauth-config-warning" class="warning-text hidden">
+                Add <code>LINKEDIN_CLIENT_ID</code> and <code>LINKEDIN_CLIENT_SECRET</code> to your <code>.env</code> file first, then restart the server.
+              </p>
+            </div>
+
+            <hr class="divider" />
+
+            <h3>Voice Profile</h3>
+            <p class="meta-text">Personalize your LinkedIn preview card and optional closing signature.</p>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="voice-role">Role / Headline</label>
+                <input id="voice-role" class="text-input" type="text" placeholder="e.g., Cyber Architect · Defence IT" />
+              </div>
+              <div>
+                <label class="field-label" for="voice-audience">Target Audience</label>
+                <input id="voice-audience" class="text-input" type="text" placeholder="CISOs, Defence Leaders, Engineers" />
+              </div>
+              <div class="full-span">
+                <label class="field-label" for="voice-signature">Optional Post Sign-off</label>
+                <input id="voice-signature" class="text-input" type="text" placeholder="Optional line appended when you enable signature" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="save-voice-btn" class="btn btn-primary btn-sm">Save Voice Profile</button>
+            </div>
+          </div>
+
+          <div class="card setup-card">
+            <h2>One-Time LinkedIn App Setup</h2>
+            <ol class="steps-list">
+              <li>
+                Open the <a href="https://www.linkedin.com/developers/apps" target="_blank" rel="noreferrer">LinkedIn Developer Portal</a> and create a new app.
+              </li>
+              <li>
+                Under the <strong>Products</strong> tab, request access to:
+                <ul>
+                  <li><strong>Sign In with LinkedIn using OpenID Connect</strong></li>
+                  <li><strong>Share on LinkedIn</strong></li>
+                </ul>
+              </li>
+              <li>
+                Under the <strong>Auth</strong> tab, add this exact Redirect URL:
+                <div class="copy-field">
+                  <code id="redirect-uri-code">http://localhost:3000/api/linkedin/callback</code>
+                  <button id="copy-redirect-btn" class="btn btn-secondary btn-sm">Copy</button>
+                </div>
+              </li>
+              <li>
+                Copy <code>.env.example</code> to <code>.env</code> in the project folder and fill in:
+                <pre class="code-block">LINKEDIN_CLIENT_ID=your_client_id
+LINKEDIN_CLIENT_SECRET=your_client_secret</pre>
+              </li>
+              <li>
+                Optional: add <code>GEMINI_API_KEY</code> in <code>.env</code> to upgrade the built-in enhancer with live Gemini AI rewrites.
+              </li>
+              <li>Restart with <code>npm start</code> and click <strong>Connect with LinkedIn</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirm Publish Modal -->
+  <div id="publish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Publish to LinkedIn?</h3>
+      <p class="body-copy">This will immediately post the content below to your connected LinkedIn profile (<strong id="modal-visibility">PUBLIC</strong>).</p>
+      <div id="modal-opsec-warning" class="modal-warning hidden"></div>
+      <pre id="modal-preview" class="modal-preview"></pre>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm-btn" class="btn btn-linkedin">Confirm &amp; Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
