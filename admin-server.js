@@ -12,6 +12,39 @@ const PIN = cfg.schedulerPin || '1921';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
+function extractFacts(body, tags) {
+  const sec = body.match(/##\s+In 30 seconds[\s\S]*?(?=\n##\s|\n---|\n!\[|$)/i);
+  const bullets = sec
+    ? sec[0].split('\n').filter(l => /^[-*]\s+/.test(l.trim())).slice(0, 3)
+    : [];
+  const icons = ['🛡️', '✈️', '🌐'];
+  const parsed = bullets.map((b, idx) => {
+    const clean = b.replace(/^[-*]\s+/, '').replace(/\*\*/g, '').trim();
+    const colon = clean.indexOf(':');
+    if (colon > 0 && colon < 32) {
+      return {
+        icon: icons[idx % icons.length],
+        title: clean.slice(0, colon).trim(),
+        sub: clean.slice(colon + 1).trim().slice(0, 46)
+      };
+    }
+    const words = clean.split(/\s+/);
+    const shortTitle = words.slice(0, 3).join(' ');
+    const rest = words.slice(3).join(' ');
+    return {
+      icon: icons[idx % icons.length],
+      title: shortTitle.slice(0, 24),
+      sub: rest.slice(0, 48) || 'Key takeaway'
+    };
+  });
+  while (parsed.length < 3) {
+    const i = parsed.length;
+    const tag = tags[i] || 'Vanguard Brief';
+    parsed.push({ icon: icons[i % icons.length], title: tag, sub: 'Open-source brief' });
+  }
+  return parsed;
+}
+
 function getLivePosts() {
   const today = new Date().toISOString().slice(0, 10);
   if (!fs.existsSync('posts')) return [];
@@ -32,13 +65,20 @@ function getLivePosts() {
       const tags = (meta.tags || '').split(',').map(s => s.trim()).filter(Boolean);
       const slug = f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
       const words = m[2].split(/\s+/).length;
+      const title = (meta.title || f).replace(/^["']|["']$/g, '');
+      const desc = (meta.description || '').replace(/^["']|["']$/g, '');
+      const image = meta.image || cfg.defaultImage || '/images/default.png';
       return {
         file: f,
         slug,
-        title: meta.title || f,
-        desc: meta.description || '',
+        title,
+        desc,
         date,
         tags,
+        image,
+        kicker: meta.social_kicker || (tags[0] ? `${tags[0]} Explained` : 'OSINT Brief'),
+        facts: extractFacts(m[2], tags),
+        url: `${cfg.url.replace(/\/$/, '')}/posts/${slug}/`,
         draft: isDraft,
         scheduled: isScheduled,
         mins: Math.max(1, Math.round(words / 200)),
@@ -336,7 +376,7 @@ function renderHtml() {
       </div>
 
       <!-- Posts & Scheduler Table -->
-      <div class="card" style="padding:0;overflow:hidden">
+      <div class="card" style="padding:0;overflow-x:auto">
         <table id="admin-table">
           <thead>
             <tr>
@@ -345,10 +385,11 @@ function renderHtml() {
               <th>Target Date</th>
               <th>Read Time</th>
               <th>Subtopics</th>
+              <th>Social Kit</th>
             </tr>
           </thead>
           <tbody>
-          ${posts.map(p => {
+          ${posts.map((p, idx) => {
             const daysLeft = Math.ceil((new Date(p.date) - new Date(today)) / (1000 * 60 * 60 * 24));
             let statusKey = 'live', badge = '';
             if (p.draft) {
@@ -372,6 +413,7 @@ function renderHtml() {
               <td><code>${p.date}</code></td>
               <td>${p.mins} min</td>
               <td>${tagsHtml}</td>
+              <td><button class="filter-btn" style="white-space:nowrap;border-color:var(--acc);color:var(--acc)" onclick="openSocialKit(${idx})">📱 Social Kit</button></td>
             </tr>`;
           }).join('')}
           </tbody>
@@ -392,7 +434,302 @@ function renderHtml() {
     </div>
   </div>
 
+  <!-- Social Kit Modal -->
+  <div id="social-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:500;overflow-y:auto;padding:1.5rem">
+    <div style="max-width:1120px;margin:0 auto;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:0.75rem">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;color:var(--acc)">📱 Vanguard Brief Social Card &amp; Caption Studio</h2>
+          <small style="color:var(--mute)">Generate 1080×1350 (4:5) or 1080×1080 (1:1) news cards + ready-to-post LinkedIn &amp; Instagram copy</small>
+        </div>
+        <button onclick="closeSocialKit()" class="filter-btn" style="font-size:0.9rem">✕ Close</button>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:1.5rem;align-items:start">
+        <div style="text-align:center;background:#0a0e0b;padding:1rem;border-radius:8px;border:1px solid var(--line)">
+          <canvas id="social-canvas" width="1080" height="1350" style="width:100%;height:auto;border-radius:6px;display:block;margin:0 auto 0.85rem"></canvas>
+          <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+            <button class="filter-btn active" id="fmt-45" onclick="setCardRatio('4:5')">4:5 Portrait (1080×1350)</button>
+            <button class="filter-btn" id="fmt-11" onclick="setCardRatio('1:1')">1:1 Square (1080×1080)</button>
+            <button onclick="downloadCardPng()" style="background:var(--acc);color:#0b100d;border:none;padding:0.5rem 1rem;border-radius:6px;font-weight:800;cursor:pointer">⬇️ Download PNG</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <label style="font-size:0.8rem;color:var(--mute)">Headline
+            <input id="sk-title" oninput="renderSocialCard()" style="width:100%;margin-top:0.25rem;padding:0.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px">
+          </label>
+          <label style="font-size:0.8rem;color:var(--mute)">Highlight Kicker (Gold Banner)
+            <input id="sk-kicker" oninput="renderSocialCard()" style="width:100%;margin-top:0.25rem;padding:0.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px">
+          </label>
+          <label style="font-size:0.8rem;color:var(--mute)">2-Line Summary
+            <textarea id="sk-desc" rows="2" oninput="renderSocialCard()" style="width:100%;margin-top:0.25rem;padding:0.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;font-family:inherit"></textarea>
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem">
+            <div style="background:var(--bg);padding:0.5rem;border-radius:6px;border:1px solid var(--line)">
+              <input id="sk-f0-i" oninput="renderSocialCard()" placeholder="Icon" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f0-t" oninput="renderSocialCard()" placeholder="Fact 1" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f0-s" oninput="renderSocialCard()" placeholder="Sub 1" style="width:100%;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.75rem">
+            </div>
+            <div style="background:var(--bg);padding:0.5rem;border-radius:6px;border:1px solid var(--line)">
+              <input id="sk-f1-i" oninput="renderSocialCard()" placeholder="Icon" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f1-t" oninput="renderSocialCard()" placeholder="Fact 2" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f1-s" oninput="renderSocialCard()" placeholder="Sub 2" style="width:100%;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.75rem">
+            </div>
+            <div style="background:var(--bg);padding:0.5rem;border-radius:6px;border:1px solid var(--line)">
+              <input id="sk-f2-i" oninput="renderSocialCard()" placeholder="Icon" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f2-t" oninput="renderSocialCard()" placeholder="Fact 3" style="width:100%;margin-bottom:0.25rem;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.8rem">
+              <input id="sk-f2-s" oninput="renderSocialCard()" placeholder="Sub 3" style="width:100%;padding:0.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:0.75rem">
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem">
+              <span style="font-size:0.8rem;color:var(--acc);font-weight:700">💼 LinkedIn Caption (post image + put URL in 1st comment)</span>
+              <button class="filter-btn" onclick="copyBox('sk-li-cap')">Copy</button>
+            </div>
+            <textarea id="sk-li-cap" rows="4" style="width:100%;padding:0.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.82rem"></textarea>
+            <div style="display:flex;gap:0.5rem;margin-top:0.3rem;align-items:center">
+              <input id="sk-li-cmt" readonly style="flex:1;padding:0.4rem;background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:6px;font-size:0.78rem">
+              <button class="filter-btn" onclick="copyBox('sk-li-cmt')">Copy 1st Comment</button>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem">
+              <span style="font-size:0.8rem;color:var(--acc);font-weight:700">📸 Instagram Caption</span>
+              <button class="filter-btn" onclick="copyBox('sk-ig-cap')">Copy</button>
+            </div>
+            <textarea id="sk-ig-cap" rows="4" style="width:100%;padding:0.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:0.82rem"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const POSTS_DATA = ${JSON.stringify(posts)};
+    const LINKS_HUB_URL = ${JSON.stringify(cfg.url.replace(/\/$/, '') + '/links/')};
+    let currentPost = null;
+    let currentRatio = '4:5';
+    let loadedHeroImg = null;
+
+    function openSocialKit(idx) {
+      currentPost = POSTS_DATA[idx];
+      if (!currentPost) return;
+      document.getElementById('sk-title').value = currentPost.title;
+      document.getElementById('sk-kicker').value = currentPost.kicker;
+      document.getElementById('sk-desc').value = currentPost.desc;
+      for (let i = 0; i < 3; i++) {
+        const f = currentPost.facts[i] || { icon: '🛡️', title: '', sub: '' };
+        document.getElementById('sk-f' + i + '-i').value = f.icon;
+        document.getElementById('sk-f' + i + '-t').value = f.title;
+        document.getElementById('sk-f' + i + '-s').value = f.sub;
+      }
+      const tagsLine = currentPost.tags.slice(0, 5).map(t => '#' + t.replace(/[^a-zA-Z0-9]/g, '')).join(' ');
+      document.getElementById('sk-li-cap').value =
+        currentPost.title + '\\n\\n' + currentPost.desc + '\\n\\nKey takeaways:\\n' +
+        currentPost.facts.map(f => '• ' + f.title + ' — ' + f.sub).join('\\n') +
+        '\\n\\nFull open-source breakdown in the first comment 👇\\n\\n' + tagsLine + ' #VanguardBrief';
+      document.getElementById('sk-li-cmt').value = 'Read the full brief on Vanguard Brief: ' + currentPost.url;
+      document.getElementById('sk-ig-cap').value =
+        currentPost.title + '\\n\\n' + currentPost.desc +
+        '\\n\\n🔗 Read the full open-source brief via the link in bio (' + LINKS_HUB_URL + ')\\n\\n' +
+        tagsLine + ' #VanguardBrief #Defence #Aviation #OSINT';
+
+      loadedHeroImg = null;
+      if (currentPost.image) {
+        const img = new Image();
+        img.onload = () => { loadedHeroImg = img; renderSocialCard(); };
+        img.onerror = () => { loadedHeroImg = null; renderSocialCard(); };
+        img.src = currentPost.image;
+      }
+      document.getElementById('social-modal').style.display = 'block';
+      renderSocialCard();
+    }
+
+    function closeSocialKit() {
+      document.getElementById('social-modal').style.display = 'none';
+    }
+
+    function setCardRatio(r) {
+      currentRatio = r;
+      document.getElementById('fmt-45').classList.toggle('active', r === '4:5');
+      document.getElementById('fmt-11').classList.toggle('active', r === '1:1');
+      const c = document.getElementById('social-canvas');
+      c.height = (r === '4:5') ? 1350 : 1080;
+      renderSocialCard();
+    }
+
+    function wrapLines(ctx, text, maxW, maxLines) {
+      const words = String(text || '').split(/\\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+          if (lines.length === maxLines) break;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      return lines;
+    }
+
+    function renderSocialCard() {
+      const c = document.getElementById('social-canvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const isTall = H > 1100;
+
+      // 1. Background dark tactical gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#0a1424');
+      bg.addColorStop(0.55, '#122238');
+      bg.addColorStop(1, '#0b100d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Hero Image area (middle band)
+      const imgTop = isTall ? 370 : 280;
+      const imgH = isTall ? 600 : 470;
+      if (loadedHeroImg) {
+        const scale = Math.max(W / loadedHeroImg.width, imgH / loadedHeroImg.height);
+        const dw = loadedHeroImg.width * scale;
+        const dh = loadedHeroImg.height * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, imgTop, W, imgH);
+        ctx.clip();
+        ctx.drawImage(loadedHeroImg, (W - dw) / 2, imgTop + (imgH - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+      // Smooth top & bottom fades over hero image
+      const topFade = ctx.createLinearGradient(0, imgTop, 0, imgTop + 130);
+      topFade.addColorStop(0, '#0e1b2e');
+      topFade.addColorStop(1, 'rgba(14,27,46,0)');
+      ctx.fillStyle = topFade;
+      ctx.fillRect(0, imgTop, W, 130);
+
+      const botFade = ctx.createLinearGradient(0, imgTop + imgH - 110, 0, imgTop + imgH);
+      botFade.addColorStop(0, 'rgba(244,246,248,0)');
+      botFade.addColorStop(1, '#f4f6f8');
+      ctx.fillStyle = botFade;
+      ctx.fillRect(0, imgTop + imgH - 110, W, 110);
+
+      // 3. Top-left Brand Ribbon
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(420, 0);
+      ctx.lineTo(375, 92);
+      ctx.lineTo(0, 92);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#f0c642';
+      ctx.fillRect(0, 92, 379, 6);
+      ctx.fillStyle = '#0b100d';
+      ctx.textAlign = 'left';
+      ctx.font = '800 28px system-ui, -apple-system, sans-serif';
+      ctx.fillText('🛡️ VANGUARD BRIEF', 26, 56);
+      ctx.restore();
+
+      // 4. Headline, Gold Kicker, Summary
+      const title = document.getElementById('sk-title').value;
+      const kicker = document.getElementById('sk-kicker').value;
+      const desc = document.getElementById('sk-desc').value;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = '800 46px system-ui, -apple-system, sans-serif';
+      const tLines = wrapLines(ctx, title, W - 120, 2);
+      tLines.forEach((ln, i) => ctx.fillText(ln, W / 2, 165 + i * 54));
+
+      const kickY = 165 + tLines.length * 54 + 6;
+      ctx.font = '800 28px system-ui, -apple-system, sans-serif';
+      const kw = Math.min(W - 140, Math.max(320, ctx.measureText(kicker).width + 70));
+      ctx.fillStyle = '#f0c642';
+      ctx.beginPath();
+      ctx.roundRect((W - kw) / 2, kickY, kw, 48, 10);
+      ctx.fill();
+      ctx.fillStyle = '#0b100d';
+      ctx.fillText(kicker, W / 2, kickY + 34);
+
+      ctx.fillStyle = '#dce6f2';
+      ctx.font = '500 25px system-ui, -apple-system, sans-serif';
+      const dLines = wrapLines(ctx, desc, W - 130, 2);
+      dLines.forEach((ln, i) => ctx.fillText(ln, W / 2, kickY + 86 + i * 32));
+
+      // 5. Bottom Light Strip + 3 Fact Columns
+      const stripY = imgTop + imgH;
+      ctx.fillStyle = '#f4f6f8';
+      ctx.fillRect(0, stripY, W, H - stripY);
+
+      const colW = W / 3;
+      for (let i = 0; i < 3; i++) {
+        const cx = colW * i + colW / 2;
+        const icon = document.getElementById('sk-f' + i + '-i').value;
+        const ft = document.getElementById('sk-f' + i + '-t').value;
+        const fs = document.getElementById('sk-f' + i + '-s').value;
+        if (i > 0) {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(colW * i, stripY + 30);
+          ctx.lineTo(colW * i, H - 125);
+          ctx.stroke();
+        }
+        ctx.textAlign = 'center';
+        ctx.font = '46px system-ui, sans-serif';
+        ctx.fillText(icon, cx, stripY + (isTall ? 75 : 58));
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 26px system-ui, -apple-system, sans-serif';
+        ctx.fillText(ft.slice(0, 22), cx, stripY + (isTall ? 128 : 102));
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 21px system-ui, -apple-system, sans-serif';
+        const sLines = wrapLines(ctx, fs, colW - 44, 2);
+        sLines.forEach((ln, j) => ctx.fillText(ln, cx, stripY + (isTall ? 162 : 132) + j * 26));
+      }
+
+      // 6. Footer CTA Pill
+      const footY = H - 94;
+      ctx.fillStyle = '#0b1526';
+      ctx.beginPath();
+      ctx.roundRect(42, footY, W - 84, 68, 34);
+      ctx.fill();
+      ctx.strokeStyle = '#f0c642';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f0c642';
+      ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Follow Vanguard Brief', 74, footY + 32);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '500 18px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Defence, aviation & aerospace in simple language', 74, footY + 55);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#f0c642';
+      ctx.font = '700 20px system-ui, -apple-system, sans-serif';
+      ctx.fillText('in LinkedIn  ·  📸 Instagram  ·  🌐 Web', W - 74, footY + 42);
+    }
+
+    function downloadCardPng() {
+      const c = document.getElementById('social-canvas');
+      const a = document.createElement('a');
+      a.download = 'vanguard-brief-' + (currentPost ? currentPost.slug : 'card') + '.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function copyBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.select();
+      navigator.clipboard?.writeText(el.value);
+    }
+
     let activeStatus = 'all', activeTopic = 'all';
     const rows = document.querySelectorAll('#admin-table tbody tr.post-row');
     const searchInput = document.getElementById('admin-search');
@@ -504,6 +841,18 @@ function renderHtml() {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (url.pathname.startsWith('/images/')) {
+    const safeRel = path.normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
+    const filePath = path.join(__dirname, 'static', safeRel);
+    if (filePath.startsWith(path.join(__dirname, 'static')) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+      const ext = path.extname(filePath).toLowerCase();
+      const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' }[ext] || 'application/octet-stream';
+      res.writeHead(200, { 'Content-Type': mime });
+      fs.createReadStream(filePath).pipe(res);
+      return;
+    }
+  }
 
   if (url.pathname === '/api/rebuild' && req.method === 'POST') {
     try {

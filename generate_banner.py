@@ -76,7 +76,7 @@ draw_pill(img, "Global Defence", 910, 228, 175, 34)
 
 # 5. Footer info
 cv2.putText(img, "EMAIL", (460, 305), cv2.FONT_HERSHEY_SIMPLEX, 0.45, gold_bgr, 1, cv2.LINE_AA)
-cv2.putText(img, "kakarlapudianushvarma@gmail.com", (520, 305), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (220, 225, 215), 1, cv2.LINE_AA)
+cv2.putText(img, "vanguardbrief.hq@gmail.com", (520, 305), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (220, 225, 215), 1, cv2.LINE_AA)
 
 cv2.putText(img, "BLOG", (840, 305), cv2.FONT_HERSHEY_SIMPLEX, 0.45, gold_bgr, 1, cv2.LINE_AA)
 cv2.putText(img, "anushvarmak.github.io/vanguard-brief", (895, 305), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (220, 225, 215), 1, cv2.LINE_AA)

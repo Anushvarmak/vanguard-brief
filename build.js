@@ -75,7 +75,7 @@ function page({title,desc,path:p,image,type='website',body,ld='',isAdmin=false,t
 </div></header>
 <main>${body}</main>
 <footer>
-  <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. Based on open-source information only.</div>
+  <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. Based on open-source information only. · <a href="/links/">Social &amp; Links</a></div>
 </footer>
 ${cfg.goatcounter?`<script data-goatcounter="https://${cfg.goatcounter}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`:''}
 </body></html>`.replace(/(src|href)="\/(?!\/)/g,`$1="${base}/`);
@@ -171,16 +171,6 @@ out('author/index.html', page({
 <p>By day, I work as an IT support engineer. <strong>I am a civilian writer and independent researcher</strong>, with no employment, affiliation, or official connection to the armed forces, Ministry of Defence, or any defence contractor. This blog is my personal space to study, digest, and explain defence, aerospace, and aviation topics in plain, accessible language using open sources only.</p>
 <p><img src="/images/author-full.jpg" alt="Anush Varma with the 155mm/52Cal Mounted Gun System" style="max-height:520px;object-fit:cover;width:auto;margin:1.5rem auto;border-radius:8px;border:1px solid var(--line)"></p>
 <small style="display:block;text-align:center;color:var(--mute);margin-top:-0.8rem;margin-bottom:1.5rem">At a defence exhibition with a 155mm/52 Calibre Mounted Gun System (MGS)</small>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0">
-  <figure style="margin:0">
-    <img src="/images/raksha-expo-k9-vajra.jpg" alt="K9 Vajra-T 155mm self-propelled howitzer at Raksha Expo" style="width:100%;height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
-    <figcaption style="text-align:center;color:var(--mute);font-size:.85rem;margin-top:.4rem">K9 Vajra-T 155mm self-propelled howitzer at Raksha Expo</figcaption>
-  </figure>
-  <figure style="margin:0">
-    <img src="/images/raksha-expo-blt-bridge-tank.jpg" alt="Bridge Laying Tank (BLT) at Raksha Expo" style="width:100%;height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
-    <figcaption style="text-align:center;color:var(--mute);font-size:.85rem;margin-top:.4rem">Bridge Laying Tank (BLT) at Raksha Expo</figcaption>
-  </figure>
-</div>
 <h2>Strict Editorial Standards</h2>
 <ul>
   <li><strong>100% Open-Source Intelligence (OSINT):</strong> Every post relies exclusively on publicly verifiable information — official government releases, PIB announcements, parliamentary committee reports, think-tank papers, and reputable journalism.</li>
@@ -208,9 +198,34 @@ const draftPosts=allPosts.filter(p=>p.draft);
 const aviationPosts=allPosts.filter(p=>p.tags.some(t=>/aviation|aerospace|aircraft|air force/i.test(t)));
 const militaryPosts=allPosts.filter(p=>p.tags.some(t=>/military|defence|navy|army|special forces/i.test(t)));
 
+out('links/index.html', page({
+  title: 'Links & Social Hub',
+  desc: `Official links, social channels, and latest defence & aerospace briefs from ${cfg.name}.`,
+  path: '/links/',
+  image: authorImg,
+  body: `<div style="max-width:560px;margin:1.5rem auto;text-align:center">
+  <img src="${authorImg}" alt="${esc(cfg.name)}" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);margin:0 auto 0.75rem">
+  <h1 style="margin:0 0 0.35rem;font-size:1.75rem">${esc(cfg.name)}</h1>
+  <p style="color:var(--mute);margin:0 0 1.4rem;font-size:0.95rem">${esc(cfg.tagline)}</p>
+  <div style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem">
+    <a class="card" href="/" style="display:block;padding:0.85rem 1rem;text-decoration:none;font-weight:600;border-color:var(--acc)">🛡️ Read All Briefs on Vanguard Brief</a>
+    ${cfg.linkedinPage ? `<a class="card" href="${esc(cfg.linkedinPage)}" target="_blank" rel="noopener" style="display:block;padding:0.85rem 1rem;text-decoration:none;font-weight:600">💼 Vanguard Brief on LinkedIn ↗</a>` : ''}
+    ${cfg.instagram ? `<a class="card" href="${esc(cfg.instagram)}" target="_blank" rel="noopener" style="display:block;padding:0.85rem 1rem;text-decoration:none;font-weight:600">📸 Vanguard Brief on Instagram ↗</a>` : ''}
+    ${cfg.linkedin ? `<a class="card" href="${esc(cfg.linkedin)}" target="_blank" rel="noopener" style="display:block;padding:0.85rem 1rem;text-decoration:none;font-weight:600">👤 ${esc(cfg.author)} (Author LinkedIn) ↗</a>` : ''}
+    <a class="card" href="/author/" style="display:block;padding:0.85rem 1rem;text-decoration:none;font-weight:600">📖 About &amp; Editorial Standards</a>
+  </div>
+  <h2 style="font-size:1.15rem;text-align:left;margin:0 0 0.85rem;color:var(--acc)">Latest Briefs</h2>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;text-align:left">
+    ${posts.slice(0, 8).map(p => `<a class="card" href="/posts/${p.slug}/" style="display:block;padding:0.9rem 1rem;text-decoration:none">
+      <div style="font-weight:600;color:var(--text);margin-bottom:0.25rem">${esc(p.title)}</div>
+      <small style="color:var(--mute)">${fmt(p.date)} · ${p.mins} min read</small>
+    </a>`).join('')}
+  </div>
+</div>`
+}));
 out('404.html',`<!doctype html><html><head><meta charset="utf-8"><title>Redirecting to ${esc(cfg.name)}</title><meta http-equiv="refresh" content="0; url=${base}/"><script>location.replace('${base}/');</script></head><body><p>Redirecting to <a href="${base}/">${esc(cfg.name)}</a>...</p></body></html>`);
 out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">`.replace('sitemap.org','sitemaps.org')+
-  ['/','/author/',...posts.map(p=>`/posts/${p.slug}/`),...tags.map(t=>`/tags/${slug(t)}/`)].map(u=>`<url><loc>${abs(u)}</loc></url>`).join('')+'</urlset>');
+  ['/','/author/','/links/',...posts.map(p=>`/posts/${p.slug}/`),...tags.map(t=>`/tags/${slug(t)}/`)].map(u=>`<url><loc>${abs(u)}</loc></url>`).join('')+'</urlset>');
 out('robots.txt',`User-agent: *\nDisallow:\nSitemap: ${abs('/sitemap.xml')}\n`);
 console.log(`Built ${posts.length} post(s) into dist/`);
 if(DEV)http.createServer((q,r)=>{let f=path.join('dist',decodeURIComponent(q.url.split('?')[0]));
