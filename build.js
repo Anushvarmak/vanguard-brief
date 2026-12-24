@@ -86,7 +86,9 @@ const out=(p,c)=>{const f=path.join('dist',p);fs.mkdirSync(path.dirname(f),{recu
 
 fs.rmSync('dist',{recursive:true,force:true});
 if(fs.existsSync('static'))fs.cpSync('static','dist',{recursive:true});
-out('index.html',page({title:cfg.name,desc:cfg.tagline,path:'/',image:cfg.defaultImage,
+const homeDesc=`${cfg.name}: Defence, aerospace and aviation explained in simple language using open-source intelligence — covering Indian armed forces, jets, navies and missiles.`;
+const homeLd=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:cfg.name,url:abs('/'),description:homeDesc,publisher:{'@type':'Person',name:cfg.author}})}</script>`;
+out('index.html',page({title:cfg.name,desc:homeDesc,path:'/',image:cfg.defaultImage,ld:homeLd,
   body:`<div class="hero">
 <div class="hero-cover"><img src="${cfg.defaultImage}" alt="${esc(cfg.name)} cover" width="1200" height="630"></div>
 <h1>${esc(cfg.name)}</h1><p>${esc(cfg.tagline)}</p>
