@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),http=require('http');
 const cfg=JSON.parse(fs.readFileSync('site.config.json','utf8'));
 const DEV=process.argv.includes('serve');
-const base=DEV?'':new URL(cfg.url).pathname.replace(/\/$/,'');
+const base=(DEV||process.env.VERCEL)?'':new URL(cfg.url).pathname.replace(/\/$/,'');
 const abs=p=>cfg.url+p;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
