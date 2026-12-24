@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="50%" stop-color="#0e1824"/>
+      <stop offset="100%" stop-color="#060a0f"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0d151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="240" height="24" rx="4" fill="#172536" stroke="#c9a84c" stroke-width="1"/>
+    <text x="120" y="16" fill="#e5c158" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">INDIAN DEFENCE · R&amp;D</text>
+    <text x="0" y="54" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.4">DRDO Explained: What India's Defence Labs Actually Build</text>
+    <text x="0" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Founded in 1958, DRDO spans 40+ specialised labs designing missiles, radars, tanks, aircraft systems, and naval sonar.</text>
+  </g>
+
+  <!-- 4 Cluster Cards -->
+  <g transform="translate(60, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#f59e0b"/>
+    <text x="18" y="34" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">MISSILES &amp; STRATEGIC</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Missiles &amp; Rockets</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#fcd34d" font-weight="700">Key Labs:</text>
+      <text x="0" y="20">DRDL, RCI, ASL (Hyderabad)</text>
+      <text x="0" y="56" fill="#fcd34d" font-weight="700">Flagship Systems:</text>
+      <text x="0" y="78">• Agni I–V &amp; K-Series SLBMs</text>
+      <text x="0" y="100">• Akash &amp; Akash-NG SAM</text>
+      <text x="0" y="122">• Astra Mk1/Mk2 BVR AAM</text>
+      <text x="0" y="144">• Pinaka MBRL &amp; Pralay</text>
+      <text x="0" y="166">• BrahMos (with Russia)</text>
+    </g>
+  </g>
+
+  <g transform="translate(335, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#38bdf8"/>
+    <text x="18" y="34" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">AERO &amp; RADAR</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Aviation &amp; Sensors</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#7dd3fc" font-weight="700">Key Labs:</text>
+      <text x="0" y="20">ADA, LRDE, GTRE, CABS</text>
+      <text x="0" y="56" fill="#7dd3fc" font-weight="700">Flagship Systems:</text>
+      <text x="0" y="78">• LCA Tejas &amp; AMCA (via ADA)</text>
+      <text x="0" y="100">• Netra AEW&amp;C Flying Radar</text>
+      <text x="0" y="122">• Uttam AESA Fighter Radar</text>
+      <text x="0" y="144">• Swathi Weapon Locating Radar</text>
+      <text x="0" y="166">• Tapas / Ghatak UAVs</text>
+    </g>
+  </g>
+
+  <g transform="translate(610, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#10b981"/>
+    <text x="18" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">LAND &amp; ARMAMENT</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Armour &amp; Artillery</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#6ee7b7" font-weight="700">Key Labs:</text>
+      <text x="0" y="20">CVRDE (Avadi), ARDE (Pune)</text>
+      <text x="0" y="56" fill="#6ee7b7" font-weight="700">Flagship Systems:</text>
+      <text x="0" y="78">• Arjun MBT &amp; Zorawar Light Tank</text>
+      <text x="0" y="100">• ATAGS 155mm Howitzer</text>
+      <text x="0" y="122">• Sarvatra &amp; BLT Bridging</text>
+      <text x="0" y="144">• ASMI / INSAS / Excalibur</text>
+      <text x="0" y="166">• Laser &amp; Anti-Drone DEWs</text>
+    </g>
+  </g>
+
+  <g transform="translate(885, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#a855f7"/>
+    <text x="18" y="34" fill="#d8b4fe" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">NAVAL &amp; LIFE SCIENCES</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Subsea &amp; Soldier Tech</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#d8b4fe" font-weight="700">Key Labs:</text>
+      <text x="0" y="20">NPOL, NSTL, NMRL, DIPAS</text>
+      <text x="0" y="56" fill="#d8b4fe" font-weight="700">Flagship Systems:</text>
+      <text x="0" y="78">• Varunastra &amp; TAL Torpedoes</text>
+      <text x="0" y="100">• USHUS &amp; Humsa Ship Sonars</text>
+      <text x="0" y="122">• Fuel-Cell Submarine AIP</text>
+      <text x="0" y="144">• Extreme Cold-Weather Gear</text>
+      <text x="0" y="166">• NBC Protection &amp; Rations</text>
+    </g>
+  </g>
+
+  <!-- Bottom Strip -->
+  <g transform="translate(60, 532)" filter="url(#shadow)">
+    <rect width="1080" height="96" rx="10" fill="#101a26" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="30" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8">HOW DRDO TURNS LAB PROTOTYPES INTO PRODUCTION</text>
+    <text x="24" y="54" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">DRDO focuses on <tspan font-weight="700">R&amp;D and prototyping</tspan>—not mass manufacturing. Once user trials succeed, production transfers to</text>
+    <text x="24" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Defence PSUs (<tspan fill="#ffffff" font-weight="600">BEL, BDL, HAL</tspan>) and private industry (<tspan fill="#34d399" font-weight="600">L&amp;T, Tata, Kalyani, Solar</tspan>) for induction &amp; export.</text>
+  </g>
+</svg>

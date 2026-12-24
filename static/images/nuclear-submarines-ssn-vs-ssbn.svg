@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="50%" stop-color="#0e1824"/>
+      <stop offset="100%" stop-color="#060a0f"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0d151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="225" height="24" rx="4" fill="#172536" stroke="#38bdf8" stroke-width="1"/>
+    <text x="112" y="16" fill="#7dd3fc" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">GLOBAL DEFENCE · NAVAL</text>
+    <text x="0" y="54" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.4">Nuclear Submarines Explained: SSN vs SSBN</text>
+    <text x="0" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Both run on nuclear reactors for months underwater—but one hunts enemy fleets while the other hides nuclear deterrence.</text>
+  </g>
+
+  <!-- Left Card: SSN -->
+  <g transform="translate(60, 146)" filter="url(#shadow)">
+    <rect width="515" height="380" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="515" height="6" rx="3" fill="#38bdf8"/>
+    <text x="24" y="36" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1">HUNTER-KILLER · FAST ATTACK</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="23" font-weight="800">SSN (Nuclear Attack Submarine)</text>
+    <g transform="translate(24, 98)" font-family="system-ui, sans-serif" font-size="13.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#7dd3fc" font-weight="700">Primary Mission:</text>
+      <text x="0" y="22">Hunt enemy submarines &amp; warships, escort carrier groups,</text>
+      <text x="0" y="42">launch cruise missiles, and conduct covert ISR / special ops.</text>
+
+      <text x="0" y="80" fill="#7dd3fc" font-weight="700">Main Weapons:</text>
+      <text x="0" y="102">• Heavyweight torpedoes (anti-ship &amp; anti-sub)</text>
+      <text x="0" y="124">• Land-attack &amp; anti-ship cruise missiles (Tomahawk, Kalibr)</text>
+
+      <text x="0" y="162" fill="#7dd3fc" font-weight="700">Key Traits:</text>
+      <text x="0" y="184">High underwater speed (30+ knots), agile, aggressive sonar</text>
+
+      <text x="0" y="222" fill="#7dd3fc" font-weight="700">Examples:</text>
+      <text x="0" y="244">Virginia-class (US), Astute-class (UK), Yasen-M (Russia)</text>
+    </g>
+  </g>
+
+  <!-- Right Card: SSBN -->
+  <g transform="translate(625, 146)" filter="url(#shadow)">
+    <rect width="515" height="380" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="515" height="6" rx="3" fill="#f59e0b"/>
+    <text x="24" y="36" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1">STRATEGIC DETERRENCE · "BOOMER"</text>
+    <text x="24" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="23" font-weight="800">SSBN (Ballistic Missile Submarine)</text>
+    <g transform="translate(24, 98)" font-family="system-ui, sans-serif" font-size="13.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#fcd34d" font-weight="700">Primary Mission:</text>
+      <text x="0" y="22">Hide silently in deep oceans to guarantee survivable</text>
+      <text x="0" y="42">nuclear second-strike deterrence—avoiding all detection.</text>
+
+      <text x="0" y="80" fill="#fcd34d" font-weight="700">Main Weapons:</text>
+      <text x="0" y="102">• Submarine-Launched Ballistic Missiles (SLBMs)</text>
+      <text x="0" y="124">• Self-defence torpedoes (only if cornered)</text>
+
+      <text x="0" y="162" fill="#fcd34d" font-weight="700">Key Traits:</text>
+      <text x="0" y="184">Much larger hull (missile silos), ultra-quiet, slow patrol</text>
+
+      <text x="0" y="222" fill="#fcd34d" font-weight="700">Examples:</text>
+      <text x="0" y="244">Ohio-class (US), Arihant-class (India), Vanguard-class (UK)</text>
+    </g>
+  </g>
+
+  <!-- Bottom Strip -->
+  <g transform="translate(60, 548)" filter="url(#shadow)">
+    <rect width="1080" height="84" rx="10" fill="#101a26" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="30" fill="#34d399" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8">WHY NUCLEAR PROPULSION CHANGES EVERYTHING</text>
+    <text x="24" y="54" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Conventional <tspan font-weight="700">SSKs</tspan> must surface or snorkel every few days for air. <tspan font-weight="700">SSNs &amp; SSBNs</tspan> generate their own oxygen, fresh water, and power—</text>
+    <text x="24" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">remaining submerged for <tspan fill="#ffffff" font-weight="600">months at a time</tspan>, limited only by crew food supplies.</text>
+  </g>
+</svg>

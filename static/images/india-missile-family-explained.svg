@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="50%" stop-color="#0e1824"/>
+      <stop offset="100%" stop-color="#060a0f"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0d151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="240" height="24" rx="4" fill="#172536" stroke="#c9a84c" stroke-width="1"/>
+    <text x="120" y="16" fill="#e5c158" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">INDIAN DEFENCE · DRDO</text>
+    <text x="0" y="54" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.4">India's Missile Family Explained: Prithvi, Agni, BrahMos &amp; More</text>
+    <text x="0" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">From the 1983 IGMDP foundation to modern strategic deterrence, supersonic cruise missiles, and air defence.</text>
+  </g>
+
+  <!-- 4 Pillars Grid -->
+  <!-- Card 1: Tactical Ballistic -->
+  <g transform="translate(60, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#10b981"/>
+    <text x="18" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">SHORT-RANGE BALLISTIC</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Prithvi &amp; Pralay</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#6ee7b7" font-weight="700">Role:</text>
+      <text x="0" y="20">Tactical battlefield strikes</text>
+      <text x="0" y="38">against bases &amp; logistics.</text>
+      <text x="0" y="74" fill="#6ee7b7" font-weight="700">Key Systems:</text>
+      <text x="0" y="96">• Prithvi-II (350 km)</text>
+      <text x="0" y="118">• Prahaar / Pralay</text>
+      <text x="0" y="138">  (150–500 km quasi-ballistic)</text>
+      <text x="0" y="174" fill="#6ee7b7" font-weight="700">Propulsion:</text>
+      <text x="0" y="194">Liquid (Prithvi) →</text>
+      <text x="0" y="212">Solid fuel (Pralay)</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Strategic Ballistic -->
+  <g transform="translate(335, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#f59e0b"/>
+    <text x="18" y="34" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">STRATEGIC DETERRENCE</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Agni &amp; K-Series</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#fcd34d" font-weight="700">Role:</text>
+      <text x="0" y="20">Long-range land &amp; submarine</text>
+      <text x="0" y="38">nuclear deterrence (SFC).</text>
+      <text x="0" y="74" fill="#fcd34d" font-weight="700">Key Systems:</text>
+      <text x="0" y="96">• Agni-I / II / P (700–2,000 km)</text>
+      <text x="0" y="118">• Agni-III / IV (3,000–4,000 km)</text>
+      <text x="0" y="140">• Agni-V (5,000+ km, MIRV)</text>
+      <text x="0" y="162">• K-15 / K-4 (SLBM)</text>
+      <text x="0" y="196" fill="#fcd34d" font-weight="700">Key Tech:</text>
+      <text x="0" y="216">Canisterised road-mobile</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Cruise Missiles -->
+  <g transform="translate(610, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#38bdf8"/>
+    <text x="18" y="34" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">PRECISION CRUISE</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">BrahMos &amp; Nirbhay</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#7dd3fc" font-weight="700">Role:</text>
+      <text x="0" y="20">Low-flying precision strikes</text>
+      <text x="0" y="38">on ships, bunkers &amp; radars.</text>
+      <text x="0" y="74" fill="#7dd3fc" font-weight="700">Key Systems:</text>
+      <text x="0" y="96">• BrahMos (Mach 2.8–3.0)</text>
+      <text x="0" y="118">  Land, Ship, Sub &amp; Su-30MKI</text>
+      <text x="0" y="140">• Nirbhay / ITCM (~1,000 km)</text>
+      <text x="0" y="162">  Subsonic terrain-hugging</text>
+      <text x="0" y="196" fill="#7dd3fc" font-weight="700">Propulsion:</text>
+      <text x="0" y="216">Ramjet (BrahMos) / Turbofan</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Air Defence & Tactical -->
+  <g transform="translate(885, 146)" filter="url(#shadow)">
+    <rect width="255" height="360" rx="10" fill="url(#cardGrad)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="255" height="6" rx="3" fill="#a855f7"/>
+    <text x="18" y="34" fill="#d8b4fe" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">AIR DEFENCE &amp; TACTICAL</text>
+    <text x="18" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Akash, Astra &amp; Nag</text>
+    <g transform="translate(18, 92)" font-family="system-ui, sans-serif" font-size="12.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#d8b4fe" font-weight="700">Role:</text>
+      <text x="0" y="20">Shielding skies, air combat,</text>
+      <text x="0" y="38">and anti-armour / anti-radar.</text>
+      <text x="0" y="74" fill="#d8b4fe" font-weight="700">Key Systems:</text>
+      <text x="0" y="96">• Akash / Akash-NG (SAM)</text>
+      <text x="0" y="118">• Astra Mk1 / Mk2 (BVR AAM)</text>
+      <text x="0" y="140">• Nag / Helina (ATGM)</text>
+      <text x="0" y="162">• Rudram (Anti-radiation)</text>
+      <text x="0" y="196" fill="#d8b4fe" font-weight="700">Impact:</text>
+      <text x="0" y="216">Domestic &amp; export backbone</text>
+    </g>
+  </g>
+
+  <!-- Bottom Timeline Strip -->
+  <g transform="translate(60, 532)" filter="url(#shadow)">
+    <rect width="1080" height="96" rx="10" fill="#101a26" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="30" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8">FROM IGMDP (1983) TO TRI-SERVICE ARSENAL</text>
+    <text x="24" y="54" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">DRDO's <tspan font-weight="700">Integrated Guided Missile Development Programme (IGMDP)</tspan> launched five core families: Prithvi, Agni, Trishul, Akash, and Nag.</text>
+    <text x="24" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Today, India fields canisterised ICBMs (Agni-V), submarine-launched missiles (K-series), and Mach 3 cruise missiles (BrahMos).</text>
+  </g>
+</svg>

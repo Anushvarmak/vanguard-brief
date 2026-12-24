@@ -130,6 +130,23 @@ main, footer {
   margin: 1.5rem 0 2rem;
 }
 
+.hero-cover {
+  margin: 0 0 1.25rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.hero-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  margin: 0;
+}
+
 .hero h1 {
   font-size: 2.3rem;
   margin: 0 0 0.4rem;

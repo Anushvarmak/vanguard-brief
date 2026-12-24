@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="50%" stop-color="#0e1824"/>
+      <stop offset="100%" stop-color="#060a0f"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14202e"/>
+      <stop offset="100%" stop-color="#0d151f"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(60, 44)">
+    <rect x="0" y="0" width="225" height="24" rx="4" fill="#172536" stroke="#c9a84c" stroke-width="1"/>
+    <text x="112" y="16" fill="#e5c158" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">INDIAN ARMY INFANTRY</text>
+    <text x="0" y="54" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="0.4">Indian Army Regiments Explained: Why There Are So Many</text>
+    <text x="0" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">How 25+ infantry regiments preserve centuries of heritage, build unit cohesion, and still fight as one integrated army.</text>
+  </g>
+
+  <!-- Top Banner: Regiment vs Battalion -->
+  <g transform="translate(60, 140)" filter="url(#shadow)">
+    <rect width="1080" height="78" rx="10" fill="url(#cardGrad)" stroke="#c9a84c" stroke-width="1.5"/>
+    <text x="24" y="28" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1">KEY DISTINCTION: REGIMENT vs BATTALION</text>
+    <text x="24" y="54" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">An <tspan font-weight="700" fill="#ffffff">Infantry Regiment</tspan> is a permanent administrative family (training centre, traditions, war cries, insignia) — it does <tspan font-weight="700" fill="#34d399">not</tspan> fight as one block.</text>
+  </g>
+
+  <!-- 3 Cards: Recruitment Models -->
+  <g transform="translate(60, 242)" filter="url(#shadow)">
+    <rect width="340" height="280" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#10b981"/>
+    <text x="20" y="34" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">MODEL 1 · HERITAGE &amp; COHESION</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Single-Class Regiments</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">
+      <text x="0" y="0">Recruited primarily from one specific</text>
+      <text x="0" y="20">region or community (officers come</text>
+      <text x="0" y="40">from across all of India).</text>
+      <text x="0" y="78" fill="#6ee7b7" font-weight="700">Examples:</text>
+      <text x="0" y="102">• Sikh Regiment</text>
+      <text x="0" y="124">• Gorkha Rifles (7 regiments)</text>
+      <text x="0" y="146">• Dogra Regiment</text>
+      <text x="0" y="168">• Garhwal Rifles</text>
+    </g>
+  </g>
+
+  <g transform="translate(430, 242)" filter="url(#shadow)">
+    <rect width="340" height="280" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#38bdf8"/>
+    <text x="20" y="34" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">MODEL 2 · BALANCED SUB-UNITS</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Fixed-Class Regiments</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">
+      <text x="0" y="0">Composed of fixed proportions of</text>
+      <text x="0" y="20">multiple communities, often organised</text>
+      <text x="0" y="40">into separate companies or battalions.</text>
+      <text x="0" y="78" fill="#7dd3fc" font-weight="700">Examples:</text>
+      <text x="0" y="102">• Rajputana Rifles</text>
+      <text x="0" y="124">• Jat Regiment</text>
+      <text x="0" y="146">• Punjab Regiment</text>
+      <text x="0" y="168">• Sikh Light Infantry</text>
+    </g>
+  </g>
+
+  <g transform="translate(800, 242)" filter="url(#shadow)">
+    <rect width="340" height="280" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="6" rx="3" fill="#f59e0b"/>
+    <text x="20" y="34" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">MODEL 3 · PAN-INDIA INTEGRATION</text>
+    <text x="20" y="58" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Mixed / All-India Class</text>
+    <g transform="translate(20, 90)" font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">
+      <text x="0" y="0">Open to recruits from every state and</text>
+      <text x="0" y="20">background, fighting side-by-side in</text>
+      <text x="0" y="40">the same rifle sections.</text>
+      <text x="0" y="78" fill="#fcd34d" font-weight="700">Examples:</text>
+      <text x="0" y="102">• Brigade of the Guards (first mixed)</text>
+      <text x="0" y="124">• Parachute Regiment (incl. Para SF)</text>
+      <text x="0" y="146">• Mechanised Infantry Regiment</text>
+      <text x="0" y="168">• Madras &amp; Bihar Regiments (broad mix)</text>
+    </g>
+  </g>
+
+  <!-- Bottom Operational Note -->
+  <g transform="translate(60, 546)" filter="url(#shadow)">
+    <rect width="1080" height="86" rx="10" fill="#101a26" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="30" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">HOW THEY DEPLOY IN WAR:</text>
+    <text x="24" y="54" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Individual <tspan fill="#ffffff" font-weight="600">Battalions</tspan> (e.g., 4 Sikh, 2 Madras, 1/11 Gorkha Rifles) rotate across brigades and commands every 2–3 years.</text>
+    <text x="24" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Every combat brigade mixes battalions from <tspan fill="#34d399" font-weight="600">different regiments</tspan> — combining local pride with national unity.</text>
+  </g>
+</svg>

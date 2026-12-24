@@ -87,7 +87,9 @@ const out=(p,c)=>{const f=path.join('dist',p);fs.mkdirSync(path.dirname(f),{recu
 fs.rmSync('dist',{recursive:true,force:true});
 if(fs.existsSync('static'))fs.cpSync('static','dist',{recursive:true});
 out('index.html',page({title:cfg.name,desc:cfg.tagline,path:'/',image:cfg.defaultImage,
-  body:`<div class="hero"><h1>${esc(cfg.name)}</h1><p>${esc(cfg.tagline)}</p>
+  body:`<div class="hero">
+<div class="hero-cover"><img src="${cfg.defaultImage}" alt="${esc(cfg.name)} cover" width="1200" height="630"></div>
+<h1>${esc(cfg.name)}</h1><p>${esc(cfg.tagline)}</p>
 <div class="search-box"><input type="search" id="q" placeholder="🔍 Search articles, tags, or topics (e.g. Special Forces, Navy, Aviation, Ranks)..." aria-label="Search articles, tags, or topics" autocomplete="off"></div>
 <div class="topic-filters">
   <button class="topic-btn active" data-filter="all">All Topics</button>
